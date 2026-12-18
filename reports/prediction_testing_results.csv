@@ -1,0 +1,4 @@
+Test,Load_Type,Actual_Predicted_Energy_kWh,Status
+Test 1,Medium_Load,26.9937,Successful
+Test 2,Medium_Load,42.0719,Successful
+Test 3,Maximum_Load,19.7459,Successful

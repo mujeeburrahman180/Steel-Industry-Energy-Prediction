@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteelAI | Energy Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #07111f;
+            color: #eaf2ff;
+            min-height: 100vh;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1c3049;
+        }
+
+        .logo { font-size: 25px; font-weight: 800; color: #36b8ff; }
+
+        nav a {
+            color: #a9bdd5;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover { color: #36b8ff; }
+
+        .container { max-width: 1000px; margin: 55px auto; padding: 20px; }
+
+        .heading { text-align: center; margin-bottom: 35px; }
+
+        .heading h1 { font-size: 36px; margin-bottom: 12px; }
+
+        .heading p { color: #91a7c2; }
+
+        .form-card {
+            background: #101e30;
+            border: 1px solid #203a56;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #b9cce2;
+            font-size: 13px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #304964;
+            background: #091626;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: #36b8ff; }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(90deg, #087ed1, #20b7ed);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover { opacity: 0.9; }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            background: #0d3040;
+            border: 1px solid #1c819e;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h2 { color: #45d6ff; margin-bottom: 10px; }
+
+        .error {
+            margin-top: 20px;
+            color: #ff8b8b;
+            text-align: center;
+        }
+
+        @media(max-width: 650px) {
+            .grid { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 8px; }
+            .heading h1 { font-size: 27px; }
+            .form-card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">SteelAI</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/predict">Prediction</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Energy Consumption Prediction</h1>
+        <p>Enter industrial operating parameters to estimate energy consumption.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form method="POST" action="/predict">
+
+            <div class="grid">
+
+                <div>
+                    <label>Lagging Reactive Power (kVarh)</label>
+                    <input type="number" step="any" name="lagging_reactive" required>
+                </div>
+
+                <div>
+                    <label>Leading Reactive Power (kVarh)</label>
+                    <input type="number" step="any" name="leading_reactive" required>
+                </div>
+
+                <div>
+                    <label>Lagging Power Factor</label>
+                    <input type="number" step="any" name="lagging_pf" min="0.01" max="100" required>
+                </div>
+
+                <div>
+                    <label>Leading Power Factor</label>
+                    <input type="number" step="any" name="leading_pf" min="0" max="100" required>
+                </div>
+
+                <div>
+                    <label>NSM (Seconds Since Midnight)</label>
+                    <input type="number" name="nsm" min="0" max="86399" required>
+                </div>
+
+                <div>
+                    <label>Week Status</label>
+                    <select name="week_status" required>
+                        <option value="Weekday">Weekday</option>
+                        <option value="Weekend">Weekend</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Day of Week</label>
+                    <select name="day_of_week" required>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Load Type</label>
+                    <select name="load_type" required>
+                        <option value="Light_Load">Light Load</option>
+                        <option value="Medium_Load">Medium Load</option>
+                        <option value="Maximum_Load">Maximum Load</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Hour</label>
+                    <input type="number" name="hour" min="0" max="23" required>
+                </div>
+
+                <div>
+                    <label>Day</label>
+                    <input type="number" name="day" min="1" max="31" required>
+                </div>
+
+                <div>
+                    <label>Month</label>
+                    <input type="number" name="month" min="1" max="12" required>
+                </div>
+
+                <div>
+                    <label>Is Weekend? (0 = No, 1 = Yes)</label>
+                    <select name="is_weekend" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Power Factor Ratio</label>
+                    <input type="number" step="any" name="power_ratio" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Energy Consumption</button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+            <h2>Prediction Successful!</h2>
+            <h1>{{ prediction }} kWh</h1>
+            <p>Estimated Energy Consumption</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">Error: {{ error }}</div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
